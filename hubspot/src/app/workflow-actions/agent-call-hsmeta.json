@@ -1,0 +1,209 @@
+{
+  "uid": "agent-call-action",
+  "type": "workflow-action",
+  "config": {
+    "actionUrl": "https://agent-calls.example.com/hubspot/agent-call",
+    "isPublished": true,
+    "supportedClients": [
+      {
+        "client": "WORKFLOWS"
+      }
+    ],
+    "objectTypes": [
+      "0-1"
+    ],
+    "inputFields": [
+      {
+        "typeDefinition": {
+          "name": "agent",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "sales",
+              "label": "Sales agent"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "callType",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "new_lead",
+              "label": "New lead · full qualification"
+            },
+            {
+              "value": "reactivation",
+              "label": "Reactivation · old lead, ask the minimum and book"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      },
+      {
+        "typeDefinition": {
+          "name": "fromNumber",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "main",
+              "label": "+1 555 010 0000 · Main line"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "firstMessage",
+          "type": "string",
+          "fieldType": "textarea"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "campaignContext",
+          "type": "string",
+          "fieldType": "textarea"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      },
+      {
+        "typeDefinition": {
+          "name": "voice",
+          "type": "enumeration",
+          "fieldType": "select",
+          "optionsUrl": "https://agent-calls.example.com/hubspot/agent-call/voices"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      },
+      {
+        "typeDefinition": {
+          "name": "voiceModel",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "eleven_flash_v2_5",
+              "label": "Flash v2.5 · lowest latency"
+            },
+            {
+              "value": "eleven_turbo_v2_5",
+              "label": "Turbo v2.5 · balanced"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      }
+    ],
+    "outputFields": [
+      {
+        "typeDefinition": {
+          "name": "outcome",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "called",
+              "label": "Call placed"
+            },
+            {
+              "value": "skipped_no_phone",
+              "label": "No valid phone"
+            },
+            {
+              "value": "skipped_outside_hours",
+              "label": "Outside calling hours"
+            },
+            {
+              "value": "skipped_do_not_call",
+              "label": "Contact must not be called"
+            },
+            {
+              "value": "failed",
+              "label": "Error"
+            }
+          ]
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "detail",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "conversationId",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "callSid",
+          "type": "string",
+          "fieldType": "text"
+        }
+      }
+    ],
+    "labels": {
+      "en": {
+        "actionName": "AI agent call",
+        "actionDescription": "An ElevenLabs voice agent phones the contact.",
+        "actionCardContent": "{{agent}} calls from {{fromNumber}}",
+        "appDisplayName": "Agent Calls",
+        "inputFieldLabels": {
+          "agent": "Agent",
+          "callType": "Call type",
+          "fromNumber": "Number to call from",
+          "firstMessage": "First message",
+          "campaignContext": "Campaign notes",
+          "voice": "Voice",
+          "voiceModel": "Voice model"
+        },
+        "inputFieldDescriptions": {
+          "callType": "What the call is for. Changes the brief the agent receives. Empty: new lead.",
+          "firstMessage": "First thing the agent says. Accepts {{firstname}}.",
+          "campaignContext": "Optional facts the agent may use on this campaign.",
+          "voice": "One of the workspace's saved ElevenLabs voices. Empty: the agent's usual voice."
+        },
+        "outputFieldLabels": {
+          "outcome": "Outcome",
+          "detail": "Detail",
+          "conversationId": "Conversation id (ElevenLabs)",
+          "callSid": "Call id (Twilio)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "agent-calls-app",
+  "type": "app",
+  "config": {
+    "name": "Agent Calls",
+    "description": "Lets a HubSpot workflow have an ElevenLabs voice agent phone the enrolled contact.",
+    "distribution": "private",
+    "auth": {
+      "type": "static",
+      "requiredScopes": [
+        "crm.objects.contacts.read",
+        "crm.objects.contacts.write",
+        "oauth"
+      ],
+      "optionalScopes": [],
+      "conditionallyRequiredScopes": []
+    },
+    "permittedUrls": {
+      "fetch": [
+        "https://agent-calls.example.com"
+      ],
+      "iframe": [],
+      "img": []
+    },
+    "support": {
+      "supportEmail": "you@example.com",
+      "documentationUrl": "https://agent-calls.example.com",
+      "supportUrl": "https://agent-calls.example.com",
+      "supportPhone": "+15550100000"
+    }
+  }
+}
