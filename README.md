@@ -13,6 +13,13 @@ enrolled contact. Whoever builds the workflow picks, per step:
 | Voice | One of the workspace's saved voices, loaded live. |
 | Voice model | TTS model for this call. |
 
+| The action in a workflow | Call type | Saved voices, loaded live |
+| --- | --- | --- |
+| ![The action's form in the HubSpot workflow editor](docs/action-form.png) | ![Call type dropdown](docs/call-type.png) | ![Voice dropdown with search and paging](docs/voices.png) |
+
+Screenshots are from the production setup this example was extracted from
+(labels in Spanish; the example ships them in English).
+
 The action returns `outcome` (`called`, `skipped_no_phone`,
 `skipped_outside_hours`, `skipped_do_not_call`, `failed`), `detail`,
 `conversationId` and `callSid`, so the workflow can branch on them. When the
@@ -103,8 +110,8 @@ both APIs.
 
 ## Not covered
 
-The voices dropdown (`optionsUrl`) validates with `hs project validate`; check
-it in your portal after uploading. The agent's prompt and tools are yours: this
-repo only places the call and logs it.
+The agent's prompt and tools are yours: this repo only places the call and logs
+it. The code here is a standalone rewrite of a production integration; it is
+tested against stand-ins for both APIs, not against a live portal.
 
 MIT licence.
