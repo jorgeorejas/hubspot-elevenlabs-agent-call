@@ -1,0 +1,354 @@
+{
+  "uid": "agent-whatsapp-action",
+  "type": "workflow-action",
+  "config": {
+    "actionUrl": "https://agent-calls.example.com/hubspot/agent-message",
+    "isPublished": true,
+    "supportedClients": [
+      {
+        "client": "WORKFLOWS"
+      }
+    ],
+    "objectTypes": [
+      "0-1"
+    ],
+    "inputFields": [
+      {
+        "typeDefinition": {
+          "name": "agent",
+          "type": "enumeration",
+          "fieldType": "select",
+          "optionsUrl": "https://agent-calls.example.com/hubspot/options/agents"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "callType",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "new_lead",
+              "label": "New lead · full qualification"
+            },
+            {
+              "value": "reactivation",
+              "label": "Reactivation · old lead, ask the minimum and book"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      },
+      {
+        "typeDefinition": {
+          "name": "campaignContext",
+          "type": "string",
+          "fieldType": "textarea"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      },
+      {
+        "typeDefinition": {
+          "name": "language",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "it",
+              "label": "Italian"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      },
+      {
+        "typeDefinition": {
+          "name": "waitForResult",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "yes",
+              "label": "Yes"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      },
+      {
+        "typeDefinition": {
+          "name": "whatsappLine",
+          "type": "enumeration",
+          "fieldType": "select",
+          "optionsUrl": "https://agent-calls.example.com/hubspot/options/whatsapp-lines"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "templateName",
+          "type": "string",
+          "fieldType": "text"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "templateLanguage",
+          "type": "string",
+          "fieldType": "text"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "templateParams",
+          "type": "string",
+          "fieldType": "textarea"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      }
+    ],
+    "outputFields": [
+      {
+        "typeDefinition": {
+          "name": "outcome",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "called",
+              "label": "Call placed (not waiting)"
+            },
+            {
+              "value": "message_sent",
+              "label": "WhatsApp sent (not waiting)"
+            },
+            {
+              "value": "answered",
+              "label": "Answered"
+            },
+            {
+              "value": "voicemail",
+              "label": "Voicemail"
+            },
+            {
+              "value": "no_answer",
+              "label": "No answer"
+            },
+            {
+              "value": "busy",
+              "label": "Busy"
+            },
+            {
+              "value": "declined",
+              "label": "Declined the WhatsApp call"
+            },
+            {
+              "value": "replied",
+              "label": "Replied on WhatsApp"
+            },
+            {
+              "value": "no_reply",
+              "label": "No reply on WhatsApp"
+            },
+            {
+              "value": "skipped_no_phone",
+              "label": "No valid number"
+            },
+            {
+              "value": "skipped_outside_hours",
+              "label": "Outside calling hours"
+            },
+            {
+              "value": "skipped_do_not_call",
+              "label": "Contact must not be contacted"
+            },
+            {
+              "value": "failed",
+              "label": "Error"
+            }
+          ]
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "detail",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "channel",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "conversationId",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "callSid",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "callSuccessful",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "success",
+              "label": "Success"
+            },
+            {
+              "value": "failure",
+              "label": "Failure"
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown"
+            }
+          ]
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "summary",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "durationSeconds",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "dc_interested",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "dc_meeting_booked",
+          "type": "string",
+          "fieldType": "text"
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "dc_budget",
+          "type": "string",
+          "fieldType": "text"
+        }
+      }
+    ],
+    "labels": {
+      "en": {
+        "appDisplayName": "ElevenLabs Agents",
+        "actionName": "AI agent WhatsApp message",
+        "actionDescription": "Sends a WhatsApp template; when the contact replies, the ElevenLabs agent takes over the chat.",
+        "actionCardContent": "{{agent}} writes from {{whatsappLine}} ({{templateName}})",
+        "inputFieldLabels": {
+          "agent": "Agent",
+          "callType": "Purpose",
+          "campaignContext": "Campaign notes",
+          "language": "Language",
+          "waitForResult": "Wait for the result",
+          "whatsappLine": "WhatsApp number",
+          "templateName": "Template name",
+          "templateLanguage": "Template language",
+          "templateParams": "Template parameters"
+        },
+        "inputFieldDescriptions": {
+          "agent": "ElevenLabs agents, loaded live.",
+          "callType": "What the conversation is for. Changes the brief the agent receives. Empty: new lead.",
+          "campaignContext": "Optional facts the agent may use on this campaign.",
+          "language": "Empty: the agent's own language.",
+          "waitForResult": "Yes: the workflow waits (up to the configured limit) until the chat ends.",
+          "templateName": "Name of a Meta-approved template on that number.",
+          "templateLanguage": "Language code of the template, e.g. es or en_US.",
+          "templateParams": "One body parameter per line, in order. Accepts {{firstname}}."
+        },
+        "outputFieldLabels": {
+          "outcome": "Outcome",
+          "detail": "Detail",
+          "channel": "Channel",
+          "conversationId": "Conversation id (ElevenLabs)",
+          "callSid": "Call id (Twilio / SIP)",
+          "callSuccessful": "Agent's verdict",
+          "summary": "Summary",
+          "durationSeconds": "Duration (s)",
+          "dc_interested": "Interested",
+          "dc_meeting_booked": "Meeting booked",
+          "dc_budget": "Budget"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "uid": "agent-forget-action",
+  "type": "workflow-action",
+  "config": {
+    "actionUrl": "https://agent-calls.example.com/hubspot/forget-contact",
+    "isPublished": true,
+    "supportedClients": [
+      {
+        "client": "WORKFLOWS"
+      }
+    ],
+    "objectTypes": [
+      "0-1"
+    ],
+    "inputFields": [
+      {
+        "typeDefinition": {
+          "name": "agent",
+          "type": "enumeration",
+          "fieldType": "select",
+          "optionsUrl": "https://agent-calls.example.com/hubspot/options/agents"
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": true
+      },
+      {
+        "typeDefinition": {
+          "name": "optOut",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "yes",
+              "label": "Yes"
+            }
+          ]
+        },
+        "supportedValueTypes": [
+          "STATIC_VALUE"
+        ],
+        "isRequired": false
+      }
+    ],
+    "outputFields": [
+      {
+        "typeDefinition": {
+          "name": "outcome",
+          "type": "enumeration",
+          "fieldType": "select",
+          "options": [
+            {
+              "value": "forgotten",
+              "label": "Forgotten"
+            },
+            {
+              "value": "failed",
+              "label": "Error"
+            }
+          ]
+        }
+      },
+      {
+        "typeDefinition": {
+          "name": "detail",
+          "type": "string",
+          "fieldType": "text"
+        }
+      }
+    ],
+    "labels": {
+      "en": {
+        "appDisplayName": "ElevenLabs Agents",
+        "actionName": "Agent forgets contact",
+        "actionDescription": "Erases what an ElevenLabs agent remembers about the contact (Memory).",
+        "actionCardContent": "{{agent}} forgets the contact",
+        "inputFieldLabels": {
+          "agent": "Agent",
+          "optOut": "Never remember again"
+        },
+        "inputFieldDescriptions": {
+          "optOut": "Yes: the agent stops building memory for this contact."
+        },
+        "outputFieldLabels": {
+          "outcome": "Outcome",
+          "detail": "Detail"
+        }
+      }
+    }
+  }
+}
