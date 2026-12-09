@@ -2,14 +2,16 @@
   "uid": "agent-calls-app",
   "type": "app",
   "config": {
-    "name": "Agent Calls",
-    "description": "Lets a HubSpot workflow have an ElevenLabs voice agent phone the enrolled contact.",
+    "name": "ElevenLabs Agents",
+    "description": "Lets HubSpot workflows have ElevenLabs agents call or WhatsApp the enrolled contact.",
     "distribution": "private",
     "auth": {
       "type": "static",
       "requiredScopes": [
         "crm.objects.contacts.read",
         "crm.objects.contacts.write",
+        "crm.lists.read",
+        "automation",
         "oauth"
       ],
       "optionalScopes": [],

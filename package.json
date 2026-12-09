@@ -1,15 +1,16 @@
 {
   "name": "hubspot-elevenlabs-agent-call",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "HubSpot workflow action that has an ElevenLabs voice agent phone the enrolled contact.",
+  "description": "HubSpot workflow actions that have ElevenLabs agents call or WhatsApp the enrolled contact, and log the result back.",
   "license": "MIT",
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node server.mjs",
     "build:action": "node scripts/build-action.mjs",
-    "enable:overrides": "node scripts/enable-overrides.mjs",
+    "setup:agents": "node scripts/setup-agents.mjs",
+    "batch": "node scripts/batch-from-list.mjs",
     "test": "node --test"
   }
 }
