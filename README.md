@@ -86,6 +86,9 @@ in the last:
    - Answered and a failure: lead status *Lost*.
    - Voicemail (the agent leaves a short message), no answer or busy: go to
      the WhatsApp touch.
+   - The call was skipped (outside calling hours, no phone) or failed: also
+     the WhatsApp touch, so nobody leaves the sequence untouched. Contacts
+     that must not be contacted leave here.
 3. **If they did not open it:** a WhatsApp template, waiting up to three days
    for a reply. A reply is handled by the agent in the chat and judged the
    same way.
@@ -93,6 +96,10 @@ in the last:
    no interest.
 5. **Still nobody:** a farewell email. Opening it creates a task; otherwise
    the lead is marked *Lost* and leaves the active base.
+
+The workflow only acts Monday to Friday, 09:30-20:00 (HubSpot's execution
+time windows), inside the server's calling hours. Without that, a delay of
+"two days" can land on a Saturday and the call is skipped.
 
 ![The reactivation workflow in the HubSpot editor](docs/workflow-reactivation.png)
 
