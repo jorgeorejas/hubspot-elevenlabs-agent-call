@@ -14,12 +14,23 @@ the workflow so it can branch on it.
 Plus `npm run batch`: a whole HubSpot list as one ElevenLabs batch call,
 scheduled and with a concurrency cap.
 
-| The action in a workflow | Call type | Saved voices, loaded live |
-| --- | --- | --- |
-| ![The action's form in the HubSpot workflow editor](docs/action-form.png) | ![Call type dropdown](docs/call-type.png) | ![Voice dropdown with search and paging](docs/voices.png) |
+### What it looks like in HubSpot
 
-Screenshots are from the first version of the production setup this example
-was extracted from (labels in Spanish; the example ships them in English).
+The three actions, as a workflow builder finds them:
+
+![The app's three actions in the workflow action picker](docs/action-list.jpg)
+
+| AI agent call | AI agent WhatsApp message | Agent forgets contact |
+| --- | --- | --- |
+| ![AI agent call form: agent, purpose, campaign notes, language, wait for the result, line, first message, voicemail message](docs/action-call.jpg) | ![AI agent WhatsApp message form: agent, purpose, campaign notes, wait for the result, WhatsApp number, template name, language and parameters](docs/action-whatsapp.jpg) | ![Agent forgets contact form: agent and never remember again](docs/action-forget.jpg) |
+
+| Agents, loaded live from ElevenLabs | Branching on the call's outcome | Saved voices, loaded live |
+| --- | --- | --- |
+| ![Agent dropdown listing the workspace's agents with their ids](docs/live-agents-dropdown.jpg) | ![Branch on the Outcome output: answered, voicemail, no answer, busy, and a fallback](docs/branch-on-outcome.jpg) | ![Voice dropdown with search and paging](docs/voices.png) |
+
+The forms come from a real HubSpot portal with this repo installed as a
+private app (December 2026). The voice dropdown is from the production setup
+this example was extracted from.
 
 No dependencies, Node 20+.
 
@@ -60,6 +71,30 @@ No dependencies, Node 20+.
   with the same analysis and transcript.
 - Data collection items mapped to a `property` in `config.mjs` are written on
   the contact.
+
+## Example: reactivating cold leads
+
+A workflow that uses all of this, built for leads in Nurturing that went
+quiet. Several touches over about ten days, each one decided by what happened
+in the last:
+
+1. **Day 0.** A marketing email with what is new.
+2. **Day 2, if they opened or clicked it:** an agent call, waiting for the
+   result.
+   - Answered and the agent judged it a success: lead status *Reactivated*
+     and a task for the owner.
+   - Answered and a failure: lead status *Lost*.
+   - Voicemail (the agent leaves a short message), no answer or busy: go to
+     the WhatsApp touch.
+3. **If they did not open it:** a WhatsApp template, waiting up to three days
+   for a reply. A reply is handled by the agent in the chat and judged the
+   same way.
+4. **No reply:** one last call, told to say goodbye in a sentence if there is
+   no interest.
+5. **Still nobody:** a farewell email. Opening it creates a task; otherwise
+   the lead is marked *Lost* and leaves the active base.
+
+![The reactivation workflow in the HubSpot editor](docs/workflow-reactivation.png)
 
 ## How it works
 
@@ -171,6 +206,9 @@ logged on its contact by the same webhook.
   conversation, or the `call_initiation_failure` webhook for busy / no answer.
 - **WhatsApp ids.** `whatsapp_user_id` is the number without `+`. Template
   parameters fill the template only; the agent sees dynamic variables.
+- **The `automation` scope is gone.** Projects that still request it fail to
+  deploy ("has been replaced"). Completing a blocked step with the callback
+  API does not need it, so the app no longer asks for it.
 
 ## What we would still use if it existed
 
@@ -190,8 +228,11 @@ logged on its contact by the same webhook.
 ## Not verified against a live portal
 
 The code is a standalone rewrite of a production integration, tested against
-stand-ins for both APIs. Not yet exercised live: the WhatsApp endpoints, SIP
-trunk routing, the workflow callback (`automation` scope), HubSpot
+stand-ins for both APIs. The app has been deployed to a real HubSpot portal:
+the three actions, their live dropdowns and the branches on their outputs
+work in the workflow editor (screenshots above). Not yet exercised live: the
+WhatsApp endpoints, SIP trunk routing, completing a blocked step through the
+workflow callback, HubSpot
 communications for WhatsApp, the default call-outcome ids in
 `src/finish.mjs`, the voicemail-detection PATCH in `setup:agents`, and Memory
 (private beta).

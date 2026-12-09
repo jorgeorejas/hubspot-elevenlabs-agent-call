@@ -151,7 +151,7 @@ const app = {
     distribution: "private",
     auth: {
       type: "static",
-      requiredScopes: ["crm.objects.contacts.read", "crm.objects.contacts.write", "crm.lists.read", "automation", "oauth"],
+      requiredScopes: ["crm.objects.contacts.read", "crm.objects.contacts.write", "crm.lists.read", "oauth"],
       optionalScopes: [],
       conditionallyRequiredScopes: [],
     },
